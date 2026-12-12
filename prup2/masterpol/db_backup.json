@@ -1,0 +1,45 @@
+[
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$600000$4ssadKcFNd43MqCntwtBx3$FWCus4I9IsD47oI/RdO9evGqOdP8VhhKYRzBVbORr8I=",
+    "last_login": "2026-12-11T08:36:18.392Z",
+    "is_superuser": true,
+    "username": "qwe",
+    "first_name": "",
+    "last_name": "",
+    "email": "qwe@mail.ru",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-11T08:35:04.617Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "iqej3hghsqt9w9q4og428712jozl5khy",
+  "fields": {
+    "session_data": ".eJxVjMEKwyAQRP_Fc5Hoshp77L3fIKurNW1RiMkp9N-bQA7taWDem9mEp3Upfu1p9hOLq1Di8tsFiq9UD8BPqo8mY6vLPAV5KPKkXd4bp_ftdP8OCvWyr0dMaNFkBBMUO4iG854Ug7aaNQ2WlCLFGa0C1DAwwYjaArmQo3bi8wXbBzeX:1xbw70:gc5pt2lDu2YruBaqBXbNXGzYbKlz0t3sEPUd4FYvypY",
+    "expire_date": "2026-12-25T08:36:18.451Z"
+  }
+},
+{
+  "model": "app.partner",
+  "pk": 1,
+  "fields": {
+    "type": "retail",
+    "name": "ООО \"Тмыв бабок\"",
+    "legal_address": "Улица Пушкина",
+    "inn": "123123123123",
+    "director": "ффыа",
+    "email": "qwe@mail.ru",
+    "phone": "12312312",
+    "logo": "",
+    "rating": 0,
+    "sales_places": "фпафвпафы",
+    "total_sales_volume": "0.00",
+    "created_at": "2026-12-11T08:37:19.530Z"
+  }
+}
+]

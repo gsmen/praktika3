@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Партнёры - ОкнаПро{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Партнёры</h2>
+    <div>
+        <a href="{% url 'calculate_material' %}" class="btn btn-secondary">📊 Рассчитать материал</a>
+        <a href="{% url 'export_partners_csv' %}?search={{ search_query }}&type={{ current_type }}" class="btn btn-secondary">📥 Экспорт в CSV</a>
+        <a href="{% url 'add_partner' %}" class="btn">+ Добавить партнёра</a>
+    </div>
+</div>
+
+<!-- Поиск и фильтрация -->
+<div class="card">
+    <form method="get" action="{% url 'partners_list' %}" style="display: flex; gap: 15px; align-items: flex-end; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 250px;">
+            <label for="search">Поиск по наименованию или ФИО директора:</label>
+            <input type="text" id="search" name="search" value="{{ search_query }}" class="form-control" placeholder="Введите название компании или ФИО...">
+        </div>
+
+        <div style="min-width: 200px;">
+            <label for="type">Тип партнёра:</label>
+            <select id="type" name="type" class="form-control">
+                <option value="">Все типы</option>
+                <option value="dealer" {% if current_type == 'dealer' %}selected{% endif %}>Дилер</option>
+                <option value="install_team" {% if current_type == 'install_team' %}selected{% endif %}>Монтажная организация</option>
+                <option value="construction" {% if current_type == 'construction' %}selected{% endif %}>Строительная компания</option>
+                <option value="retail" {% if current_type == 'retail' %}selected{% endif %}>Розничный салон</option>
+            </select>
+        </div>
+
+        <div>
+            <button type="submit" class="btn">Найти</button>
+            <a href="{% url 'partners_list' %}" class="btn btn-secondary">Сбросить</a>
+        </div>
+    </form>
+</div>
+
+{% if not partners %}
+<div class="card" style="text-align: center; padding: 40px;">
+    <p style="color: var(--text-secondary); font-size: 16px;">Партнёры по заданным критериям не найдены</p>
+</div>
+{% else %}
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Тип</th>
+                <th>Наименование</th>
+                <th>Юридический адрес</th>
+                <th>ИНН</th>
+                <th>Директор</th>
+                <th>Рейтинг</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for partner in partners %}
+            <tr>
+                <td>{{ partner.get_type_display }}</td>
+                <td>{{ partner.name }}</td>
+                <td>{{ partner.legal_address }}</td>
+                <td>{{ partner.inn }}</td>
+                <td>{{ partner.director }}</td>
+                <td>{{ partner.rating }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+
+{% if stats %}
+<div class="card">
+    <h3 style="color: var(--heading); margin-bottom: 15px;">Статистика</h3>
+    <p>Всего партнёров: <strong>{{ stats.total }}</strong></p>
+    <p>Всего заявок: <strong>{{ stats.total_orders }}</strong></p>
+    <p>Общая выручка: <strong>{{ stats.total_revenue|floatformat:0 }} ₽</strong></p>
+</div>
+{% endif %}
+{% endblock %}

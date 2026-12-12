@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Заявки - ОкнаПро{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Реестр заявок</h2>
+    <a href="{% url 'add_order' %}" class="btn">+ Создать заявку</a>
+</div>
+
+<div class="card">
+    <div style="margin-bottom: 20px;">
+        <a href="{% url 'orders_list' %}" class="btn btn-secondary">Все</a>
+        <a href="{% url 'orders_list' %}?status=new" class="btn btn-secondary">Новые</a>
+        <a href="{% url 'orders_list' %}?status=awaiting_payment" class="btn btn-secondary">Ожидают оплаты</a>
+        <a href="{% url 'orders_list' %}?status=in_production" class="btn btn-secondary">В производстве</a>
+        <a href="{% url 'orders_list' %}?status=fulfilled" class="btn btn-secondary">Выполнены</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>№</th>
+                <th>Партнёр</th>
+                <th>Сумма</th>
+                <th>Статус</th>
+                <th>Дата</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <td>{{ order.partner.name }}</td>
+                <td>{{ order.total_amount }} ₽</td>
+                <td>{{ order.get_status_display }}</td>
+                <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+                <td>
+                    <a href="{% url 'order_detail' order.id %}" class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;">Открыть</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6" style="text-align: center; color: var(--text-secondary);">Заявок не найдено</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

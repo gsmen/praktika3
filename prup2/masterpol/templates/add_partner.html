@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Добавить партнёра - ОкнаПро{% endblock %}
+
+{% block content %}
+<h1>Добавить нового партнёра</h1>
+
+<div class="card" style="max-width: 700px;">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {% for field in form %}
+        <div style="margin-bottom: 15px;">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+                <div style="color: #d32f2f; font-size: 12px; margin-top: 4px;">
+                    {{ field.errors.0 }}
+                </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <div style="margin-top: 20px; display: flex; gap: 10px;">
+            <button type="submit" class="btn">Сохранить партнёра</button>
+            <a href="{% url 'partners_list' %}" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

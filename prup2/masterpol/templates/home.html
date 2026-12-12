@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная - ОкнаПро{% endblock %}
+
+{% block content %}
+<h1>Добро пожаловать в систему «ОкнаПро»</h1>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-value">{{ partners_count }}</div>
+        <div class="stat-label">Партнёров</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ orders_count }}</div>
+        <div class="stat-label">Всего заявок</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ active_orders }}</div>
+        <div class="stat-label">Активных заявок</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ low_stock_materials }}</div>
+        <div class="stat-label">Материалов в дефиците</div>
+    </div>
+</div>
+
+<div class="card">
+    <h2 style="color: var(--heading); margin-bottom: 15px;">Последние заявки</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>№</th>
+                <th>Партнёр</th>
+                <th>Сумма</th>
+                <th>Статус</th>
+                <th>Дата</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in recent_orders %}
+            <tr>
+                <td><a href="{% url 'order_detail' order.id %}" style="color: var(--accent); text-decoration: none;">#{{ order.id }}</a></td>
+                <td>{{ order.partner.name }}</td>
+                <td>{{ order.total_amount }} ₽</td>
+                <td>{{ order.get_status_display }}</td>
+                <td>{{ order.created_at|date:"d.m.Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" style="text-align: center; color: var(--text-secondary);">Заявок пока нет</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

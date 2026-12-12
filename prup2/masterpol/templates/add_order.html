@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Создать заявку - ОкнаПро{% endblock %}
+
+{% block content %}
+<h1>Создать новую заявку</h1>
+
+<div class="card" style="max-width: 700px;">
+    <form method="post">
+        {% csrf_token %}
+
+        <h2 style="color: var(--heading); margin-bottom: 15px;">Основная информация</h2>
+
+        <div style="margin-bottom: 15px;">
+            <label for="{{ order_form.partner.id_for_label }}">Партнёр</label>
+            {{ order_form.partner }}
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="{{ order_form.status.id_for_label }}">Статус</label>
+            {{ order_form.status }}
+        </div>
+
+        <h2 style="color: var(--heading); margin: 20px 0 15px;">Позиция заявки (окно/дверь)</h2>
+
+        <div style="margin-bottom: 15px;">
+            <label for="{{ item_form.product.id_for_label }}">Продукция</label>
+            {{ item_form.product }}
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="{{ item_form.quantity.id_for_label }}">Количество</label>
+            {{ item_form.quantity }}
+        </div>
+
+        <div style="margin-top: 20px; display: flex; gap: 10px;">
+            <button type="submit" class="btn">Создать заявку</button>
+            <a href="{% url 'orders_list' %}" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

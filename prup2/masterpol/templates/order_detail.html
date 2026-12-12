@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Заявка #{{ order.id }} - ОкнаПро{% endblock %}
+
+{% block content %}
+<h1>Заявка #{{ order.id }}</h1>
+
+<div class="card">
+    <h2 style="color: var(--heading); margin-bottom: 15px;">Информация о заявке</h2>
+    <p><strong>Партнёр:</strong> {{ order.partner.name }}</p>
+    <p><strong>Статус:</strong> {{ order.get_status_display }}</p>
+    <p><strong>Дата создания:</strong> {{ order.created_at|date:"d.m.Y H:i" }}</p>
+    {% if order.payment_deadline %}
+    <p><strong>Дедлайн оплаты:</strong> {{ order.payment_deadline|date:"d.m.Y H:i" }}</p>
+    {% endif %}
+    <p><strong>Предоплата:</strong> {{ order.is_prepaid|yesno:"Внесена,Не внесена" }}</p>
+</div>
+
+<div class="card">
+    <h2 style="color: var(--heading); margin-bottom: 15px;">Состав заявки</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Продукция</th>
+                <th>Артикул</th>
+                <th>Кол-во</th>
+                <th>Цена</th>
+                <th>Сумма</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.product.article }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.unit_price }} ₽</td>
+                <td>{{ item.total }} ₽</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="4" style="text-align: right; font-weight: bold;">Итого:</td>
+                <td style="font-weight: bold; color: var(--accent);">{{ items_total }} ₽</td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+<a href="{% url 'orders_list' %}" class="btn">← Назад к списку</a>
+{% endblock %}

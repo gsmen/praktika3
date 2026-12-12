@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Расчёт потребности в материале - ОкнаПро{% endblock %}
+
+{% block content %}
+<h1>Расчёт потребности в материале</h1>
+
+<div class="card" style="max-width: 700px;">
+    <form method="post">
+        {% csrf_token %}
+
+        {% for field in form %}
+        <div style="margin-bottom: 15px;">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+                <div style="color: #d32f2f; font-size: 12px; margin-top: 4px;">
+                    {{ field.errors.0 }}
+                </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <div style="margin-top: 20px; display: flex; gap: 10px;">
+            <button type="submit" class="btn">Рассчитать</button>
+            <a href="{% url 'partners_list' %}" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+</div>
+
+{% if result %}
+<div class="card" style="max-width: 700px; margin-top: 20px; background-color: var(--bg-secondary);">
+    <h3 style="color: var(--heading); margin-bottom: 15px;">Результат расчёта</h3>
+    <p><strong>Продукция:</strong> {{ result.product }}</p>
+    <p><strong>Материал:</strong> {{ result.material }}</p>
+    <p><strong>Количество изделий:</strong> {{ result.quantity }} шт.</p>
+    <p><strong>Норма расхода на 1 изделие:</strong> {{ result.consumption_per_unit }} {{ result.unit }}</p>
+    <p><strong>Процент брака и отходов:</strong> {{ result.waste_percent }}%</p>
+    <p style="font-size: 18px; margin-top: 15px;">
+        <strong>Для производства требуется: {{ result.total_required }} {{ result.unit }} материала (с учётом брака)</strong>
+    </p>
+</div>
+{% endif %}
+
+{% if error %}
+<div class="card" style="max-width: 700px; margin-top: 20px; background-color: #ffebee; border-left: 4px solid #d32f2f;">
+    <p style="color: #d32f2f; font-weight: 500;">{{ error }}</p>
+</div>
+{% endif %}
+{% endblock %}
